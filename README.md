@@ -5,8 +5,6 @@
 <img width="1322" height="745" alt="Logistics Operations Overview" src="https://github.com/user-attachments/assets/df1c46d0-915d-4a76-967e-e9686d412f1a" />
 
 
----
-
 # 📖 Project Overview
 
 Last-mile delivery networks generate massive volumes of timestamped operational data every day, yet raw delivery logs rarely reveal where bottlenecks, extreme delays, or data-integrity anomalies are concentrated.
@@ -20,9 +18,8 @@ The interactive report consists of four integrated pages:
 * **Delivery Quality & Exceptions:** Duration-band distributions, extreme-delay trends, zero-minute scan audits, and an isolated **November Carry-over Deliveries** investigation
 * **Actionable Recommendations & Insights:** Filter-aware executive narratives and a **Priority Action Watchlist** featuring custom SVG status badges
 
----
 
-# 🎯 Business Objective
+## 🎯 Business Objective
 
 As last-mile delivery volume scales rapidly, network-wide averages often mask localized service failures, hub congestion, and compliance gaps. The objective of this project is to give logistics leadership clear operational visibility to protect service-level agreements (SLAs), balance regional capacity, and resolve delays through targeted interventions rather than costly network-wide policy changes.
 
@@ -33,30 +30,6 @@ Specifically, this solution enables management to:
 * **Pinpoint Operational Bottlenecks:** Identify high-risk regions and outlier couriers responsible for disproportionate SLA breaches so corrective audits focus where they matter most.
 * **Safeguard Reporting & Scan Integrity:** Surface zero-minute deliveries and cross-month carry-over backlogs to ensure accurate performance tracking and field scan-out compliance.
 * **Accelerate Decision-Making:** Automatically translate operational data into prioritized, filter-aware action items for regional supervisors.
-
-
----
-
-## 🌐 Explore the Interactive Dashboard
-
-You can interact with the live report directly via the **Power BI Service** by scanning the QR code below. Screenshots of the Power BI analysis and selected PostgreSQL query snippets are also included in this repository for quick review.<br>
-
-<img width="190" height="217" alt="Power BI Service QR Code" src="https://github.com/user-attachments/assets/09e984d9-4da7-4347-980b-bfe2e98055ea" />
-
-
-> **Note:** Use the live Power BI Service link to interact with synced Region, Courier, and Date slicers, dynamic chart titles, and the Priority Action Watchlist directly in your browser; no desktop download required.
----
-
-## 📂 Data Source
-
-**Dataset:** LaDe (Last-Mile Delivery) – Shanghai Delivery Dataset (`delivery_sh.csv`)
-
-**Scope:**
-* **Full Dataset:** 1,483,864 records
-* **Reporting Period:** May 1 – October 31, 2022 (1,483,748 completed deliveries across 52 regions and 1,733 couriers)
-* **Carry-over Population:** 116 records accepted between October 25 and October 31, 2022, and delivered in November 2022 (isolated for separate investigation)
-
----
 
 # ❓ Business Questions Answered
 
@@ -79,7 +52,29 @@ The dashboard was built around operational investigation rather than static repo
 * How many zero-minute deliveries exist, and where should telemetry/batch-scanning audits focus?
 * What characterizes the 116 October-accepted orders that carried over into November?
 
----
+
+
+
+## 🌐 Explore the Interactive Dashboard
+
+You can interact with the live report directly via the **Power BI Service** by scanning the QR code below. Screenshots of the Power BI analysis and selected PostgreSQL query snippets are also included in this repository for quick review.<br>
+
+<img width="190" height="217" alt="Power BI Service QR Code" src="https://github.com/user-attachments/assets/09e984d9-4da7-4347-980b-bfe2e98055ea" />
+
+
+> **Note:** Use the live Power BI Service link to interact with synced Region, Courier, and Date slicers, dynamic chart titles, and the Priority Action Watchlist directly in your browser; no desktop download required.
+
+
+## 📂 Data Source
+
+**Dataset:** LaDe (Last-Mile Delivery) – Shanghai Delivery Dataset (`delivery_sh.csv`)
+
+**Scope:**
+* **Full Dataset:** 1,483,864 records
+* **Reporting Period:** May 1 – October 31, 2022 (1,483,748 completed deliveries across 52 regions and 1,733 couriers)
+* **Carry-over Population:** 116 records accepted between October 25 and October 31, 2022, and delivered in November 2022 (isolated for separate investigation)
+
+
 
 # 📊 Dashboard Features
 
@@ -92,8 +87,7 @@ The dashboard was built around operational investigation rather than static repo
 * **Unique Couriers:** 1,733
 * **Zero-Minute Deliveries:** 3,148 (0.21%)
 * **Deliveries Over 1,000 Minutes:** 5,341 (0.36%)
-
----
+  
 
 ## Interactive Filters (Synced Across Pages)
 
@@ -101,7 +95,6 @@ The dashboard was built around operational investigation rather than static repo
 * **Region ID** (`Dim_Region`)
 * **Courier ID** (`Dim_Courier`)
 
----
 
 ## Visualizations & Dynamic Intelligence
 
@@ -109,7 +102,6 @@ The dashboard was built around operational investigation rather than static repo
 * **Custom SVG Status Badges:** Cylindrical, color-coded status pills (`ACTION REQUIRED`, `UNDER REVIEW`, `MONITORING`) rendered natively inside the Priority Action Watchlist table via DAX Image URLs.
 * **Isolated Carry-over Section:** Dedicated November carry-over KPIs separated from May - October completion metrics so carry-over orders are never misread as November demand.
 
----
 
 # 🛠 Technical Stack
 
@@ -121,7 +113,6 @@ The dashboard was built around operational investigation rather than static repo
 | **DAX** | Reporting-period KPIs, dynamic narrative titles, filter-aware recommendations, and SVG pill generation |
 | **SVG (Inline Data URLs)** | Custom cylindrical status badges with embedded sort keys inside native Power BI tables |
 
----
 
 # 🗂 Data Model
 
@@ -141,7 +132,6 @@ The dashboard uses a **Star Schema** in Power BI designed around clean one-to-ma
 * `Dim_Courier`: Unique courier lookup table (1,733 couriers) built in Power Query
 * `KPI Measures`: Dedicated measure container for organized DAX governance
 
----
 
 # 🧹 Data Quality Assessment
 
@@ -154,7 +144,6 @@ Before building visuals, the dataset was audited in PostgreSQL to validate compl
 * **3,148 Zero-Minute Deliveries (0.21%):** Identical accept and delivery timestamps were preserved as telemetry/batch-scanning investigation candidates rather than deleted as assumed errors.
 * **Extreme Durations:** 5,341 May - October deliveries exceeded 1,000 minutes (5,457 in the full dataset, max 47,739 minutes). These were retained for exception analysis, prompting the use of **Median** and **P95** alongside **Average** duration.
 
----
 
 # ⚠ Challenges & Solutions
 
@@ -180,7 +169,7 @@ When counting active regions inside a Top 10 Courier bar chart, `DISTINCTCOUNT` 
 ### Solution
 Built a DAX **Image URL** measure (`Status Pill SVG`) that renders crisp cylindrical SVG badges (`rx="14"`) and injects an invisible sort prefix (`id='1'`, `id='2'`, `id='3'`) at the start of the SVG string; locking `ACTION REQUIRED` to the top, followed by `UNDER REVIEW` and `MONITORING`.
 
----
+
 
 # 📈 Key Findings & Recommendations
 
@@ -224,7 +213,7 @@ Built a DAX **Image URL** measure (`Status Pill SVG`) that renders crisp cylindr
 
 **Recommendation:** Flag batch-scanned or delayed-sync orders for supervisor review to ensure GPS acceptance and completion timestamps log accurately in real time.
 
----
+
 
 # 📂 Repository Structure
 
@@ -244,7 +233,7 @@ lade-last-mile-delivery-analytics
     └── Dashboard_QR_Code.png
 ```
 
----
+
 # 👩‍💻 About the Author
 
 **Ijeoma Lorretta, Anya**
