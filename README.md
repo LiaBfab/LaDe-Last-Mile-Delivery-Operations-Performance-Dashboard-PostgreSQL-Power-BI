@@ -24,16 +24,16 @@ The interactive report consists of four integrated pages:
 
 # 🎯 Business Objective
 
-Design an interactive operational audit dashboard that enables logistics managers to monitor:
+As last-mile delivery volume scales rapidly, network-wide averages often mask localized service failures, hub congestion, and compliance gaps. The objective of this project is to give logistics leadership clear operational visibility to protect service-level agreements (SLAs), balance regional capacity, and resolve delays through targeted interventions rather than costly network-wide policy changes.
 
-* Overall delivery volume and seasonal growth
-* Typical (Median) vs. upper-tail (P95) delivery durations
-* Regional and courier workload distribution
-* Later-day delivery rates and extreme-delay bottlenecks (>1,000 minutes)
-* Telemetry and scan-integrity anomalies (zero-minute deliveries)
-* Cross-month carry-over deliveries accepted in late October and completed in November
+Specifically, this solution enables management to:
 
-while automatically translating active filter selections into prioritized, actionable interventions.
+* **Plan Capacity for Growth:** Track rapid monthly volume scaling and day-of-week demand patterns to align hub staffing and fleet scheduling.
+* **Protect Customer Experience & SLAs:** Look beyond typical turnaround times to isolate severe tail-end delays (>1,000 minutes) and later-day deliveries that drive customer dissatisfaction.
+* **Pinpoint Operational Bottlenecks:** Identify high-risk regions and outlier couriers responsible for disproportionate SLA breaches so corrective audits focus where they matter most.
+* **Safeguard Reporting & Scan Integrity:** Surface zero-minute deliveries and cross-month carry-over backlogs to ensure accurate performance tracking and field scan-out compliance.
+* **Accelerate Decision-Making:** Automatically translate operational data into prioritized, filter-aware action items for regional supervisors.
+
 
 ---
 
